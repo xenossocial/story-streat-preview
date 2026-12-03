@@ -175,6 +175,13 @@ td.todo-c{color:var(--muted);min-width:200px}
 .sheet-box label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .sheet-box textarea,.sheet-box input{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.who{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.who legend{padding:0 0 6px;font-size:14px;color:var(--muted)}
+.sheet-box .pick{display:block;position:relative;cursor:pointer}
+.sheet-box .pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0}
+.pick span{display:inline-block;min-height:44px;box-sizing:border-box;padding:12px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px/1.2 var(--f-body)}
+.pick input:checked+span{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.pick input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
 .sheet-actions{display:flex;gap:10px;justify-content:flex-end}
 .sheet-actions button{font:800 15px/1 var(--f-display);text-transform:uppercase;border-radius:999px;padding:12px 18px;cursor:pointer;min-height:44px;border:0}
 #send{background:var(--orange);color:var(--on-orange)}
@@ -241,7 +248,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:32px}
   <header class="ph-head">
     <div class="pid">#W1-XMAS</div>
     <div class="hmeta">
-      <div class="pdate">Πέμπτη 3 Δεκεμβρίου · ώρα: θα οριστεί</div>
+      <div class="pdate">Πέμπτη 3 Δεκεμβρίου · 18:00</div>
       <h3 class="ptitle">Χριστουγεννιάτικο σάντουιτς 60cm</h3>
       <div class="chips"><span class="chip fmt"><svg class="ic " aria-hidden="true"><use href="#i-reel"/></svg>Reel · βίντεο</span><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">Facebook</span></div>
     </div>
@@ -250,7 +257,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:32px}
   
   <div class="media tall"><div class="slide" style="aspect-ratio:9/16"><video controls playsinline preload="metadata" poster="media/W1-XMAS-1-cover.jpg" src="media/W1-XMAS-1.mp4"></video></div></div>
   <div class="body">
-    <p class="cnote">Ανεβαίνει αύριο. Δεν είναι το βίντεο του πλάνου: είναι μια ιδέα που σκεφτήκαμε επί τόπου στο γύρισμα, σάντουιτς με κουραμπιέδες και μελομακάρονο.</p>
+    <p class="cnote">Ανεβαίνει σήμερα στις 18:00. Δεν είναι το βίντεο του πλάνου: είναι μια ιδέα που σκεφτήκαμε επί τόπου στο γύρισμα, σάντουιτς με κουραμπιέδες και μελομακάρονο.</p>
     
     
     <div class="block"><h4>Λεζάντα</h4><p class="caption">Κάποιος έπρεπε να το τολμήσει. 🎄
@@ -259,7 +266,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:32px}
 
 📍 Πειραιάς · Αιγάλεω</p><p class="tags"><b>Instagram · Facebook</b> #storystreat #ηδικησουιστορια #χριστουγεννα #κουραμπιεδες #μελομακαρονα #streetfood #πειραιας #αιγαλεω</p><p class="tags"><b>TikTok</b> #fyp #foodtok #christmasfood #weirdfood #streetfood #greekfood #κουραμπιεδες #storystreat</p></div>
     
-    <p class="actions"><button type="button" class="change" data-post="W1-XMAS" data-when="Πέμπτη 3 Δεκεμβρίου · ώρα: θα οριστεί">Ζήτα αλλαγή</button></p>
+    <p class="actions"><button type="button" class="change" data-post="W1-XMAS" data-when="Πέμπτη 3 Δεκεμβρίου · 18:00">Ζήτα αλλαγή</button></p>
     
   </div>
 </article></section><section class="dayblock" id="d-5"><h3 class="dayhead">Σάββατο <span>5/12</span></h3>
@@ -406,7 +413,7 @@ Cheese rings. Έξι, με sweet chilly για βουτιές!
     
   </div>
 </article></section>
-  <footer>Story Streat · Δεκέμβριος 2026 · xenos.social · ενημέρωση 2/12/2026</footer>
+  <footer>Story Streat · Δεκέμβριος 2026 · xenos.social · ενημέρωση 3/12/2026</footer>
 </div>
 <a class="totop" lang="el" hidden href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Ημερολόγιο</a>
 
@@ -414,7 +421,7 @@ Cheese rings. Έξι, με sweet chilly για βουτιές!
 <h2>Ζήτα αλλαγή</h2>
 <p id="sheet-post" class="sheet-post"></p>
 <label>Τι θέλετε να αλλάξει;<textarea name="message" id="msg" rows="5" required></textarea></label>
-<label>Το όνομά σας (προαιρετικά)<input name="name" type="text" autocomplete="name"></label>
+<fieldset class="who"><legend>Ποιος ζητάει την αλλαγή;</legend><label class="pick"><input type="radio" name="name" value="Νίκος" required><span>Νίκος</span></label><label class="pick"><input type="radio" name="name" value="Δημήτρης"><span>Δημήτρης</span></label><label class="pick"><input type="radio" name="name" value="Δήμητρα"><span>Δήμητρα</span></label></fieldset>
 <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="post" id="post-field">
 <div class="sheet-actions"><button type="button" id="cancel" class="ghost">Άκυρο</button><button type="submit" id="send">Αποστολή</button></div>
@@ -484,6 +491,7 @@ Cheese rings. Έξι, με sweet chilly για βουτιές!
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(!ENDPOINT){ status.textContent = 'Η αποστολή δεν έχει ρυθμιστεί ακόμα.'; return; }
+    if(!form.querySelector('input[name="name"]:checked')){ status.textContent = 'Διαλέξτε ποιος ζητάει την αλλαγή.'; return; }
     sendBtn.disabled = true;
     status.textContent = 'Αποστολή…';
     fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form))})
